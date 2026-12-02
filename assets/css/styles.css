@@ -1,0 +1,248 @@
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/Fredoka-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/Fredoka-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/Fredoka-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --forest: #1a3c2f;
+  --forest-dark: #10261e;
+  --cream: #f7f1e3;
+  --cream-dark: #e8e0cc;
+  --gold: #c4a35a;
+  --gold-deep: #8e6b2e;
+  --ink: #1a1a1a;
+  --white: #fffdf8;
+  --link: #1a3c2f;
+  --max: 68rem;
+  --text: 42rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:hover { color: var(--gold-deep); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--forest);
+  color: var(--cream);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+.wrap { width: min(var(--max), calc(100% - 2rem)); margin-inline: auto; }
+.prose { width: min(var(--text), 100%); }
+
+header.site {
+  background: var(--forest-dark);
+  color: var(--cream);
+  padding: 0.85rem 0;
+}
+header.site .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+header.site a { color: var(--cream); text-decoration: none; }
+header.site a:hover { color: var(--gold); }
+.brand {
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3rem 0 2rem;
+}
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+  .hero-art { order: -1; max-width: 16rem; margin-inline: auto; }
+}
+
+h1, h2, h3, .brand {
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  line-height: 1.2;
+  color: var(--forest-dark);
+}
+h1 { font-size: clamp(2rem, 4vw, 2.85rem); margin: 0 0 0.75rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 2.5rem 0 0.8rem; }
+h3 { font-size: 1.25rem; margin: 1.5rem 0 0.4rem; }
+
+.lede { font-size: 1.25rem; margin: 0 0 1rem; }
+.kicker {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--gold-deep);
+  margin: 0 0 0.5rem;
+}
+
+.note {
+  background: var(--white);
+  border-left: 4px solid var(--gold);
+  padding: 0.85rem 1rem;
+  margin: 1.25rem 0;
+}
+.note p { margin: 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--forest);
+  color: var(--cream) !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+.btn:hover { background: var(--forest-dark); color: var(--cream) !important; }
+.btn.secondary {
+  background: transparent;
+  color: var(--forest) !important;
+  box-shadow: inset 0 0 0 2px var(--forest);
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.card {
+  background: var(--white);
+  border-radius: 1.1rem;
+  padding: 1.1rem 1.1rem 1.4rem;
+  box-shadow: 0 8px 24px rgba(16, 38, 30, 0.08);
+}
+.card h2 { margin-top: 0.8rem; font-size: 1.45rem; }
+.card .cover {
+  border-radius: 0.6rem;
+  margin: 0 auto 0.5rem;
+  max-height: 22rem;
+  width: auto;
+}
+.meta { font-size: 0.95rem; color: #333; }
+.meta dt { font-weight: 700; float: left; clear: left; margin-right: 0.4rem; }
+.meta dd { margin: 0 0 0.2rem; }
+
+section.facts, section.faq, section.about { padding-bottom: 1rem; }
+
+.faq details {
+  background: var(--white);
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  margin: 0.65rem 0;
+}
+.faq summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--forest-dark);
+}
+.faq details p { margin: 0.6rem 0 0.3rem; }
+.faq details ul { margin: 0.4rem 0 0.2rem; }
+
+.verse {
+  font-size: 1.2rem;
+  font-style: italic;
+  margin: 1rem 0 0.4rem;
+}
+.notice { font-size: 0.85rem; color: #333; }
+
+footer.site {
+  background: var(--forest-dark);
+  color: var(--cream);
+  padding: 2rem 0 2.5rem;
+  margin-top: 3rem;
+  font-size: 0.98rem;
+}
+footer.site a { color: var(--gold); }
+footer.site h2 { color: var(--cream); font-size: 1.15rem; margin-top: 0; }
+footer.site .wrap { display: grid; gap: 1rem; }
+.disambiguation { max-width: var(--text); }
+
+.book-layout {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
+  padding: 2.5rem 0 1rem;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .book-layout { grid-template-columns: 1fr; }
+  .book-layout .cover { max-width: 16rem; margin-inline: auto; }
+}
