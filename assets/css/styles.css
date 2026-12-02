@@ -41,16 +41,29 @@
   font-display: swap;
 }
 
+/* Twisty Turtle brand: colours taken from the KDP covers (see BRAND.md) */
 :root {
-  --forest: #1a3c2f;
-  --forest-dark: #10261e;
-  --cream: #f7f1e3;
-  --cream-dark: #e8e0cc;
-  --gold: #c4a35a;
-  --gold-deep: #8e6b2e;
-  --ink: #1a1a1a;
-  --white: #fffdf8;
-  --link: #1a3c2f;
+  --navy: #14285a;
+  --navy-dark: #0c1a3d;
+  --sky: #7ecffb;
+  --sky-deep: #46befb;
+  --sky-pale: #eaf7fe;
+  --sun: #ffd628;
+  --gold: #ffc41e;
+  --orange: #ff8c1e;
+  --orange-deep: #b8520a;
+  --red: #eb463c;
+  --teal: #1e9682;
+  --leaf: #3c8c28;
+  --ink: #14285a;
+  --white: #ffffff;
+  --link: #0b5fa8;
+  /* legacy names kept so older rules still work */
+  --forest: var(--navy);
+  --forest-dark: var(--navy-dark);
+  --cream: var(--sky-pale);
+  --cream-dark: #d5ecf9;
+  --gold-deep: var(--orange-deep);
   --max: 68rem;
   --text: 42rem;
 }
@@ -64,8 +77,8 @@ body {
   font-family: "Nunito", Georgia, "Times New Roman", serif;
   font-size: 1.125rem;
   line-height: 1.65;
-  color: var(--ink);
-  background: var(--cream);
+  color: #1d2a4d;
+  background: var(--sky-pale);
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -246,3 +259,47 @@ footer.site .wrap { display: grid; gap: 1rem; }
   .book-layout { grid-template-columns: 1fr; }
   .book-layout .cover { max-width: 16rem; margin-inline: auto; }
 }
+
+
+/* ---- Twisty Turtle brand layer ---- */
+header.site { background: var(--navy); border-bottom: 6px solid var(--sun); padding: 0.7rem 0; }
+header.site a { color: #fff; }
+header.site a:hover { color: var(--sun); }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.brand .brand-icon { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 3px solid #fff; background: #fff; }
+.brand small { font-family: "Nunito", sans-serif; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; background: var(--orange); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 0.15rem 0.6rem; }
+nav ul { font-weight: 700; }
+h1, h2, h3, .brand { color: var(--navy); }
+header.site .brand { color: #fff; }
+h1 { font-weight: 700; }
+.kicker { display: inline-block; background: var(--orange); color: #fff; border: 3px solid #fff; border-radius: 999px; padding: 0.2rem 0.9rem; box-shadow: 0 2px 0 rgba(20, 40, 90, 0.25); }
+.hero {
+  background: url("../img/hero-sky.jpg") center bottom / cover no-repeat;
+  border-radius: 1.6rem;
+  margin-top: 1.5rem;
+  padding: 2.2rem 2rem 0;
+  border: 6px solid #fff;
+  box-shadow: 0 10px 28px rgba(20, 40, 90, 0.18);
+  overflow: hidden;
+  align-items: end;
+}
+.hero > div:first-child { background: rgba(255, 255, 255, 0.94); border-radius: 1.2rem; padding: 1.4rem 1.6rem; margin-bottom: 2rem; }
+.hero h1 { color: var(--navy); }
+.hero-art img { filter: drop-shadow(0 6px 6px rgba(20, 40, 90, 0.3)); }
+@media (max-width: 800px) { .hero { padding: 1.2rem 1rem 0; } }
+.btn { background: var(--sun); color: var(--navy) !important; border: 3px solid var(--navy); box-shadow: 0 3px 0 var(--navy); }
+.btn:hover { background: var(--gold); color: var(--navy) !important; }
+.btn.secondary { background: #fff; color: var(--navy) !important; box-shadow: 0 3px 0 var(--navy); }
+.note { background: #fff; border-left: 6px solid var(--sun); border-radius: 0 1rem 1rem 0; }
+.card { background: #fff; border: 4px solid #fff; border-radius: 1.4rem; box-shadow: 0 8px 22px rgba(20, 40, 90, 0.16); }
+.card .cover { border-radius: 0.9rem; }
+.faq details { background: #fff; border-radius: 1rem; border: 3px solid var(--sky); }
+.faq summary { color: var(--navy); }
+a { color: var(--link); }
+a:hover { color: var(--orange-deep); }
+a:focus-visible { outline: 3px solid var(--orange); }
+footer.site { background: var(--navy); color: #fff; border-top: 14px solid var(--leaf); }
+footer.site a { color: var(--sun); }
+footer.site h2 { color: var(--sun); }
+.maker { margin-top: 0.5rem; padding-top: 0.8rem; border-top: 2px dashed rgba(255, 255, 255, 0.35); }
+.skip { background: var(--navy); color: #fff; }
